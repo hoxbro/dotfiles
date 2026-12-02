@@ -55,7 +55,7 @@ __env_vars() {
     if [[ -n "$WSL_DISTRO_NAME" ]]; then
         alias open='explorer.exe'
     elif [[ "$OSTYPE" == linux* ]]; then
-        alias open='xdg-open'
+        open() { xdg-open "$@" &>/dev/null &! }
     elif [[ "$OSTYPE" == (msys|cygwin)* ]]; then
         alias open='start'
     fi

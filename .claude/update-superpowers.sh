@@ -28,3 +28,6 @@ for src in "$tmp"/skills/*/; do
     mv "$skill.tmp" "$skill"
     echo "Updated $name"
 done
+
+prek run -d "$dest"
+prek run -d "$dest"

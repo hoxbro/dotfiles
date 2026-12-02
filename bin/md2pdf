@@ -13,6 +13,7 @@
 #   -d <date>     Cover-page date, YYYY-MM-DD (default: today).
 #
 # Requires: pandoc (>= 3.11) and the typst binary on PATH.
+# mermaid blocks also need mermaid-cli on PATH.
 # ttc-iosevka
 
 set -euo pipefail
@@ -151,6 +152,38 @@ $include-after$
 
 $endfor$
 EOF
+
+# Render ```mermaid blocks to PDF; typst embeds them as vector images.
+if grep -q '^[[:space:]]*```[[:space:]]*{\?\.\?mermaid' "$input"; then
+  if ! command -v mmdc >/dev/null; then
+    echo "error: required command not found on PATH: mmdc" >&2
+    exit 1
+  fi
+  if [[ -z "${PUPPETEER_EXECUTABLE_PATH:-}" ]] && command -v chromium >/dev/null; then
+    PUPPETEER_EXECUTABLE_PATH="$(command -v chromium)"
+    export PUPPETEER_EXECUTABLE_PATH
+  fi
+  export MD2PDF_TMP="$tmpdir"
+  cat >"$tmpdir/mermaid.lua" <<'EOF'
+local tmp = os.getenv("MD2PDF_TMP")
+
+function CodeBlock(el)
+  if not el.classes:includes("mermaid") then
+    return nil
+  end
+  local base = tmp .. "/mermaid-" .. pandoc.sha1(el.text)
+  local f = assert(io.open(base .. ".mmd", "w"))
+  f:write(el.text)
+  f:close()
+  local cmd = string.format("mmdc -q --pdfFit -i '%s.mmd' -o '%s.pdf' >&2", base, base)
+  if not os.execute(cmd) then
+    error("mmdc failed on mermaid block:\n" .. el.text)
+  end
+  return pandoc.Para({ pandoc.Image({}, base .. ".pdf") })
+end
+EOF
+  pandoc_args+=(--lua-filter "$tmpdir/mermaid.lua")
+fi
 
 meta_args=()
 [[ -n "$title" ]] && meta_args+=(-M "title=$title")

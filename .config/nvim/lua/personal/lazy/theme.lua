@@ -8,6 +8,7 @@ end
 
 local in_worktree = false
 local function update_worktree()
+    if vim.fn.executable("wt") == 0 then return end
     in_worktree = false
     local out = vim.fn.system({ "wt", "list", "--format=json" })
     if vim.v.shell_error ~= 0 then return end

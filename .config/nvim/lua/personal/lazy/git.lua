@@ -1,4 +1,5 @@
 local function switch_worktree(new_root)
+    if vim.fn.executable("wt") == 0 then return end
     local old_root
     for _, wt in
         ipairs(vim.json.decode(vim.fn.system({ "wt", "list", "--format=json" }), { luanil = { object = true } }).items)
