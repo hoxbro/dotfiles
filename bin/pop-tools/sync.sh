@@ -21,7 +21,7 @@ copy-path() {
 
 sync() {
     copy-file .zsh_history
-    copy-file .local/share/zoxide/db.zo
+    copy-file .local/share/zoxide/db.txt
     copy-path .password-store
     copy-path .claude
 
