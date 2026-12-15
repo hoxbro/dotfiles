@@ -127,11 +127,11 @@ local pytest_quicklist = function()
     vim.cmd("cfirst")
 end
 
-vim.api.nvim_create_user_command("PytestQuickfix", pytest_quicklist, {})
+vim.api.nvim_create_user_command("PytestQuickfix", pytest_quicklist)
 
 vim.api.nvim_create_user_command(
     "TermHl",
-    function() vim.api.nvim_open_term(0, {}) end,
+    function() vim.api.nvim_open_term(0) end,
     { desc = "Highlights ANSI termcodes in curbuf" }
 )
 -- Because I'm stupid
@@ -144,4 +144,4 @@ for _, cmd in ipairs(typos) do
     )
 end
 
-vim.api.nvim_create_user_command("LspInfo", function() vim.cmd("checkhealth vim.lsp") end, {})
+vim.api.nvim_create_user_command("LspInfo", function() vim.cmd("checkhealth vim.lsp") end)

@@ -18,6 +18,7 @@ vim.o.writebackup = false
 vim.o.shadafile = vim.fn.stdpath("data") .. "/shada/" .. vim.fn.getcwd():gsub("[/\\:]", "%%")
 
 vim.o.scrolloff = 8
+vim.o.scrolloffpad = 1
 vim.o.signcolumn = "yes"
 vim.o.isfname = vim.o.isfname .. ",@-@"
 

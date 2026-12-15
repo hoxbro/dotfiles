@@ -1,7 +1,7 @@
 local function file_mode_numeric()
     local file = vim.fn.expand("%:p")
     if vim.fn.filereadable(file) == 0 then return "" end
-    local stat = (vim.uv or vim.loop).fs_stat(file)
+    local stat = vim.uv.fs_stat(file)
     if not stat then return "" end
     return string.format("0x%03o", stat.mode % 512)
 end

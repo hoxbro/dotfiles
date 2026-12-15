@@ -65,7 +65,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
         local filepath = vim.api.nvim_buf_get_name(args.buf)
         if filepath == "" then return end
 
-        local stat = (vim.uv or vim.loop).fs_stat(filepath)
+        local stat = vim.uv.fs_stat(filepath)
         if not stat or bit.band(stat.mode, 64) == 0 then
             vim.diagnostic.set(ns, args.buf, {}, {})
             return

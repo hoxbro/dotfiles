@@ -1,6 +1,7 @@
 -- Global settings
 vim.keymap.set("i", "<C-c>", "<Esc>", { desc = "Exit Insert Mode" })
 vim.keymap.set("n", "Q", "<nop>")
+vim.keymap.set({ "n", "x" }, "M", "Q", { desc = "Toggle Multicursor" })
 vim.keymap.set("n", "<C-V>", "<C-v>", { desc = "V-Block Mode" })
 
 -- Better movement
@@ -24,7 +25,7 @@ vim.keymap.set("n", "<leader>c", [["_c]], { desc = "Change without yanking]" })
 vim.keymap.set("i", "<A-v>", "<C-r>0", { desc = "Paste in insertmode", noremap = true, silent = true })
 
 -- Diagnostic keymaps
-vim.keymap.set("n", "M", vim.diagnostic.open_float, { desc = "Show Diagnostic Error Messages" })
+vim.keymap.set("n", "<leader>m", vim.diagnostic.open_float, { desc = "Show Diagnostic Error Messages" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open Diagnostic Quickfix List" })
 
 -- Replace keymaps
@@ -48,7 +49,7 @@ local function get_visual_pattern()
     if ls > le or (ls == le and cs > ce) then
         ls, le, cs, ce = le, ls, ce, cs
     end
-    local pattern = table.concat(vim.api.nvim_buf_get_text(0, ls - 1, cs - 1, le - 1, ce, {}))
+    local pattern = table.concat(vim.api.nvim_buf_get_text(0, ls - 1, cs - 1, le - 1, ce))
     return vim.fn.substitute(vim.fn.escape(pattern, "^$.*\\/~[]"), "\n", "\\n", "g")
 end
 

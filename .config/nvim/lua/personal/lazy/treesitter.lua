@@ -41,12 +41,12 @@ return {
                 -- Highlight
                 if not pcall(vim.treesitter.start, bufnr) then return end
                 -- Indentation
-                vim.bo[bufnr].indentexpr = "v:lua.require('nvim-treesitter').indentexpr()"
+                vim.bo[bufnr].indentexpr = require("nvim-treesitter").indentexpr
                 -- Folds
                 vim.bo[bufnr].syntax = "on"
                 vim.wo.foldlevel = 99
                 vim.wo.foldmethod = "expr"
-                vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+                vim.wo.foldexpr = vim.treesitter.foldexpr
             end
             vim.api.nvim_create_autocmd("FileType", {
                 group = autostart_group,

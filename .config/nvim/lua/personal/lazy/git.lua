@@ -35,7 +35,7 @@ local function switch_worktree(new_root)
                     if #wins == 0 and not is_oil then vim.bo[vim.fn.bufadd(new_name)].buflisted = true end
                 end
                 if vim.api.nvim_buf_is_valid(buf) and #vim.fn.win_findbuf(buf) == 0 then
-                    vim.api.nvim_buf_delete(buf, {})
+                    vim.api.nvim_buf_delete(buf)
                 end
             end
         end

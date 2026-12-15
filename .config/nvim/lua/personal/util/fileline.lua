@@ -12,7 +12,7 @@ local function reopen_and_gotoline(file_name, lnum, col)
 
     -- Deleting the buffer in BufNewFile might cause problems with other
     -- BufNewFile autocmds so defer the deletion of the buffer.
-    vim.schedule(function() vim.api.nvim_buf_delete(bufn, {}) end)
+    vim.schedule(function() vim.api.nvim_buf_delete(bufn) end)
 
     lnum = math.min(math.max(1, lnum), vim.api.nvim_buf_line_count(0))
     vim.api.nvim_win_set_cursor(0, { lnum, col and col - 1 or 0 })
