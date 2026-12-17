@@ -196,7 +196,8 @@ return {
     },
     {
         "nvim-neotest/neotest",
-        dependencies = { "nvim-neotest/neotest-python" },
+        -- dependencies = { "nvim-neotest/neotest-python" },
+        dependencies = { { "hoxbro/neotest-python", branch = "dap_sys_monitoring" } },
         opts = {
             ["neotest-python"] = {
                 dap = { justMyCode = false, console = "integratedTerminal" },

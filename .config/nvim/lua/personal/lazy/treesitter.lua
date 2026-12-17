@@ -21,17 +21,20 @@ return {
         opts_extend = { "install" },
         opts = { install = { "json", "toml", "xml", "yaml", "sql" } },
         config = function(_, opts)
-            require("nvim-treesitter").setup()
+            local ts = require("nvim-treesitter")
+            ts.setup()
 
-            -- Install parsers
+            -- Install missing or outdated parsers
             local installed = require("nvim-treesitter.config").get_installed()
             local to_install = vim.iter(opts.install or {})
                 :filter(function(parser) return not vim.tbl_contains(installed, parser) end)
                 :totable()
-            if #to_install > 0 then
-                local installers = require("nvim-treesitter").install(to_install)
-                local is_headless = #vim.api.nvim_list_uis() == 0
-                if is_headless then installers:wait(600000) end
+            local done = false
+            ts.install(to_install):await(function()
+                ts.update():await(function() done = true end)
+            end)
+            if #vim.api.nvim_list_uis() == 0 then -- if headless
+                vim.wait(600000, function() return done end, 200)
             end
 
             -- Autostart
