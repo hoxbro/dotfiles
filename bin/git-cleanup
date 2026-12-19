@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# Remove
+git remove-remotes
+
+# Remove all removed remote branches
+git fetch --prune && git branch -vv | awk '/: gone]/{print $1}' | xargs -r git branch -D
+
+# Remove all non pushed branches
+git for-each-ref --format='%(refname:short) %(upstream:short)' refs/heads |
+  awk '$2 == "" {print $1}' |
+  xargs -r git branch -D
