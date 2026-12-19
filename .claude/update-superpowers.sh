@@ -15,7 +15,7 @@ curl -fsSL "https://github.com/obra/superpowers/archive/refs/tags/$tag.tar.gz" |
 for src in "$tmp"/skills/*/; do
     name=$(basename "$src")
     rm -rf "${dest:?}/$name"
-    cp -r "$src" "$dest/$name"
+    cp -R "$src" "$dest/$name"
 
     skill="$dest/$name/SKILL.md"
     [[ -f "$skill" ]] || continue

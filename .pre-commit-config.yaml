@@ -10,17 +10,17 @@ repos:
       - id: check-json
       - id: detect-private-key
   - repo: https://github.com/crate-ci/typos
-    rev: 00f422f3b19c57bc6338715ebfe3316d38768461 # frozen: v1.50.3
+    rev: 530a344fe896d73d3051f14d9985d10463c95fba # frozen: v1.53.0
     hooks:
       - id: typos
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda # frozen: v0.12.0.1
     hooks:
       - id: shellcheck
         args: ["--exclude=SC1091,SC2181"]
         exclude: (zshrc|zsh)$
   - repo: https://github.com/hoxbro/prettier-pre-commit
-    rev: f2fe865d9b280380f8c25ca9e5f4b1c76013df23 # frozen: v3.9.9
+    rev: 8f7f913f2aec0fe234e33cdfb67b223fb7b7926f # frozen: v3.10.3
     hooks:
       - id: prettier
         types_or:
@@ -40,7 +40,7 @@ repos:
             "indent_string=    ",
           ]
   - repo: https://github.com/johnnymorganz/stylua
-    rev: 5ae6e7a55748414b4be30a832afd895014c65352 # frozen: v2.5.2
+    rev: 5b8e3eb3b415b312bab9d185a05b7deffc859c9f # frozen: v2.7.0
     hooks:
       - id: stylua-github
         name: stylua
