@@ -26,7 +26,14 @@ return {
     {
         "navarasu/onedark.nvim",
         priority = 1000,
-        opts = { style = "deep", code_style = { comments = "none" } },
+        opts = {
+            style = "deep",
+            code_style = { comments = "none" },
+            highlights = {
+                SnacksPicker = { link = "Normal" },
+                SnacksPickerList = { link = "Normal" },
+            },
+        },
         init = function()
             vim.cmd.colorscheme("onedark")
             vim.api.nvim_set_hl(0, "MatchParen", { fg = "#1a212e", bg = "#efbd5d", bold = true })
