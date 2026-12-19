@@ -29,14 +29,6 @@ vim.keymap.set("n", "<leader>m", vim.diagnostic.open_float, { desc = "Show Diagn
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open Diagnostic Quickfix List" })
 
 -- Replace keymaps
-local function get_replace_config()
-    if vim.bo.buftype == "quickfix" then
-        return "cdo s/", "/gc"
-    else
-        return "%s/", "/gI"
-    end
-end
-
 local function get_visual_pattern()
     local _, ls, cs = unpack(vim.fn.getpos("v"))
     local _, le, ce = unpack(vim.fn.getpos("."))
@@ -53,17 +45,22 @@ local function get_visual_pattern()
     return vim.fn.substitute(vim.fn.escape(pattern, "^$.*\\/~[]"), "\n", "\\n", "g")
 end
 
-vim.keymap.set("n", "<leader>r", function()
-    local pattern = vim.fn.expand("<cword>")
-    local cmd, flags = get_replace_config()
-    vim.api.nvim_input("<Esc>:" .. cmd .. pattern .. "/" .. pattern .. flags .. string.rep("<Left>", #flags))
-end, { desc = "Find And Replace Word" })
+local function replace(pattern)
+    if vim.bo.buftype == "quickfix" then
+        vim.api.nvim_input("<Esc>:cdo s/" .. pattern .. "/" .. pattern .. "/gc<Left><Left><Left>")
+        return
+    end
+    vim.fn.setreg("/", "\\C" .. pattern)
+    vim.opt.hlsearch = true
+    local keys = vim.api.nvim_replace_termcodes("<Esc>zqgngv", true, false, true)
+    vim.api.nvim_feedkeys(keys, "n", false)
+end
+
+vim.keymap.set("n", "<leader>r", function() replace(vim.fn.expand("<cword>")) end, { desc = "Find And Replace Word" })
 
 vim.keymap.set("v", "<leader>r", function()
     local pattern = get_visual_pattern()
-    if not pattern then return end
-    local cmd, flags = get_replace_config()
-    vim.api.nvim_input("<Esc>:" .. cmd .. pattern .. "/" .. pattern .. flags .. string.rep("<Left>", #flags))
+    if pattern then replace(pattern) end
 end, { desc = "Find And Replace Highlighted Text" })
 
 -- Language Server
