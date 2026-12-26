@@ -28,6 +28,7 @@ alias ls='eza'
 alias ll='eza -l --octal-permissions'
 alias la='eza -la --octal-permissions'
 alias tree='eza --tree --git-ignore'
+mkcdir() { mkdir -p -- "$1" && cd -- "$1" }
 
 export COLOR_LIGHT='#90a0bf'
 export COLOR_DARK='#21283b'
