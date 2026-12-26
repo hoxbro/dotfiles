@@ -13,11 +13,11 @@ return {
     dependencies = {
         {
             "williamboman/mason.nvim",
-            opts = { install = { "eslint_d", "prettierd", "ruff", "shfmt", "stylua", "taplo", "zizmor" } },
+            opts = { install = { "eslint_d", "prettierd", "ruff", "shfmt", "stylua", "tombi", "zizmor" } },
         },
         {
             "neovim/nvim-lspconfig",
-            opts = { enable = { "ruff", "stylua", "taplo", "zizmor" } },
+            opts = { enable = { "ruff", "stylua", "tombi", "zizmor" } },
         },
     },
     opts = {
@@ -39,7 +39,7 @@ return {
             sh = { "shfmt" },
             bash = { "shfmt" },
             zsh = { "shfmt" },
-            toml = { "taplo" },
+            toml = { "tombi" },
             -- ["*"] = { "injected" },
         },
         format_on_save = {
@@ -49,16 +49,6 @@ return {
             rustfmt = { options = { nightly = true, default_edition = "2024" } },
             shfmt = { prepend_args = { "-i", "4" } },
             prettierd = { prepend_args = { "--single-quote=false" } },
-            taplo = {
-                append_args = {
-                    "--option",
-                    "align_comments=false",
-                    "--option",
-                    "indent_string=    ",
-                    "--option",
-                    "column_width=100",
-                },
-            },
         },
     },
 }

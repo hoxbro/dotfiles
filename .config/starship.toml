@@ -7,14 +7,14 @@ ignore_base = false
 [python]
 detect_extensions = []
 detect_files = []
-format = 'via [🅥 ${virtualenv} ]($style)'
+format = "via [🅥 ${virtualenv} ]($style)"
 python_binary = []
 
 [package]
 disabled = true
 
 [git_status]
-untracked = ''
+untracked = ""
 ignore_submodules = true
 
 [git_commit]
@@ -22,14 +22,14 @@ tag_disabled = false
 tag_symbol = " | "
 
 [git_branch]
-format = '[$branch(:$remote_branch)]($style) '
+format = "[$branch(:$remote_branch)]($style) "
 
 [custom.git_icon]
 require_repo = true
 when = true
 command = '[ "$(git rev-parse --path-format=absolute --git-dir)" != "$(git rev-parse --path-format=absolute --git-common-dir)" ] && echo "󰙅" || echo ""'
 style = "bold purple"
-format = 'on [$output ]($style)'
+format = "on [$output ]($style)"
 
 [aws]
 disabled = true
@@ -38,4 +38,4 @@ disabled = true
 style = "#f9c405 bold"
 detect_files = []
 detect_folders = []
-format = 'via [🅟 ${environment} ]($style)'
+format = "via [🅟 ${environment} ]($style)"
